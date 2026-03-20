@@ -1,0 +1,27 @@
+{
+  "name": "metalflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-native commodities supply-demand marketplace",
+  "scripts": {
+    "dev": "pnpm --filter backend dev & pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "build": "pnpm --filter backend build && pnpm --filter frontend build",
+    "typecheck": "pnpm --filter backend tsc --noEmit && pnpm --filter frontend tsc --noEmit",
+    "db:push": "pnpm --filter backend drizzle-kit push",
+    "db:generate": "pnpm --filter backend drizzle-kit generate",
+    "db:seed": "pnpm --filter backend tsx src/db/seed.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.29.3",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "msgpackr-extract"
+    ]
+  }
+}
